@@ -1,0 +1,16 @@
+<!--?xml version="1.0" encoding="UTF-8"?-->
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tennis Shop">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1C7C54"></stop>
+      <stop offset="1" stop-color="#0f5132"></stop>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="62" fill="url(#g)" stroke="#0b3d2c" stroke-width="4"></circle>
+  <circle cx="64" cy="64" r="46" fill="#fff" opacity=".08"></circle>
+  <g fill="#F18F01">
+    <path d="M32 64a32 32 0 0 1 64 0h-6a26 26 0 0 0-52 0h-6z"></path>
+    <path d="M96 64a32 32 0 0 1-64 0h6a26 26 0 0 0 52 0h6z"></path>
+  </g>
+  <text x="64" y="116" text-anchor="middle" font-family="Segoe UI,system-ui,-apple-system" font-size="12" fill="#ffffff" opacity=".9">Tennis Shop</text>
+</svg>

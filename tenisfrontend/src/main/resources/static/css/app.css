@@ -1,0 +1,58 @@
+:root{
+    --rg-green:#0f5132;      /* dark bootstrap success-ish */
+    --rg-green-700:#0b3d2c;
+    --rg-green-50:#e6f0ec;
+    --rg-orange:#f18f01;
+}
+
+body{ background:#f8f9fa; }
+
+.navbar-brand{
+    font-weight:700; letter-spacing:.3px;
+}
+
+.badge-shop{
+    background:var(--rg-orange); color:#fff; font-weight:600;
+}
+
+.btn-shop{
+    background:var(--rg-green); border-color:var(--rg-green); color:#fff;
+}
+.btn-shop:hover{ background:var(--rg-green-700); border-color:var(--rg-green-700); color:#fff; }
+
+.card-product{
+    border:0; border-radius:16px; overflow:hidden; box-shadow:0 6px 14px rgba(16,24,40,.06);
+    transition:transform .15s ease, box-shadow .15s ease;
+}
+.card-product:hover{
+    transform:translateY(-2px); box-shadow:0 10px 20px rgba(16,24,40,.1);
+}
+.card-product img{
+    aspect-ratio: 4/3; object-fit:cover; background:#fff;
+}
+
+.price{
+    font-weight:800; color:var(--rg-green-700);
+}
+
+.header-shadow{
+    box-shadow:0 2px 8px rgba(16,24,40,.06);
+}
+
+.footer-min{
+    color:#6c757d; font-size:.9rem;
+}
+
+/* filtro */
+.filter-chip{
+    border:1px solid #dee2e6; border-radius:999px; padding:.35rem .75rem; background:#fff;
+}
+.filter-chip:focus-within{ outline:2px solid var(--rg-green-50); }
+
+/* tablas carrito */
+.table> :not(caption)>*>*{ vertical-align:middle; }
+
+/* Hero / banner */
+.hero-carousel { max-height: 420px; overflow: hidden; }
+.hero-img { height: 420px; object-fit: cover; }
+.carousel-caption { background: rgba(0,0,0,.35); border-radius: 1rem; padding: 1rem 1.25rem; }

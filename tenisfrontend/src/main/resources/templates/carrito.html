@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:replace="~{fragments :: head(title='Carrito')}"></head>
+<body>
+<div th:replace="~{fragments :: layout(content=~{::section})}">
+
+    <section>
+        <h3 class="mb-3">Carrito</h3>
+
+        <table class="table align-middle">
+            <thead>
+            <tr>
+                <th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="it : ${items}">
+                <td>
+                    <img th:if="${it.imageUrl}" th:src="${it.imageUrl}"
+                         style="width:60px;height:60px;object-fit:cover" class="me-2" alt="img">
+                    <span th:text="${it.name}">Nombre</span>
+                </td>
+                <td th:text="${#numbers.formatDecimal(it.unitPrice,1,2)}">$0.00</td>
+                <td>
+                    <form th:action="@{'/carrito/actualizar/' + ${it.productId}}" method="post" class="d-flex">
+                        <input type="hidden" name="_csrf" th:if="${_csrf != null}" th:value="${_csrf.token}"/>
+                        <input class="form-control form-control-sm me-2" type="number" name="qty" min="1"
+                               th:value="${it.quantity}">
+                        <button class="btn btn-sm btn-outline-primary">Actualizar</button>
+                    </form>
+                </td>
+                <td th:text="${#numbers.formatDecimal(it.subtotal,1,2)}">$0.00</td>
+                <td>
+                    <form th:action="@{'/carrito/eliminar/' + ${it.productId}}" method="post">
+                        <input type="hidden" name="_csrf" th:if="${_csrf != null}" th:value="${_csrf.token}"/>
+                        <button class="btn btn-sm btn-outline-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-between">
+            <a href="/productos" class="btn btn-secondary">Seguir comprando</a>
+
+            <div>
+                <strong class="me-3">Total:
+                    <span th:text="${#numbers.formatDecimal(total,1,2)}">$0.00</span>
+                </strong>
+
+                <!-- Si NO hay login, manda a /login?next=/carrito -->
+                <a th:if="${!loggedIn}"
+                   class="btn btn-success"
+                   th:href="@{'/login?next=/carrito'}">
+                    Finalizar compra
+                </a>
+
+                <!-- Si SÍ hay login, hace POST a /carrito/checkout -->
+                <form th:if="${loggedIn}"
+                      th:action="@{'/carrito/checkout'}" method="post" class="d-inline">
+                    <input type="hidden" name="_csrf" th:if="${_csrf != null}" th:value="${_csrf.token}"/>
+                    <button class="btn btn-success">Finalizar compra</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>
